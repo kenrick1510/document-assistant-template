@@ -14,9 +14,15 @@ and keep its name, what it takes in and what it returns, so the rest of the
 project keeps working. After each change, run `python build_index.py` and
 then `python run_eval.py --label "what you changed"`.
 """
+import re
+import base64
+from io import BytesIO
 
+import pypdfium2 as pdfium
+
+from helpers import models
+from collections import Counter, defaultdict
 from pathlib import Path
-
 from helpers.shapes import Page
 
 
@@ -48,10 +54,63 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
 
     Starter version: not built yet.
     """
-    raise NotImplementedError(
-        "read_page_with_model is not built yet. That is part of Milestone 1. "
-        "Until then, leave pages_to_read_with_model empty in settings.toml."
-    )
+    # Open the PDF document
+    pdf = pdfium.PdfDocument(str(pdf_path))
+
+    try:
+        # Convert from 1-based to 0-based page numbering
+        page = pdf[page_number - 1]
+
+        # Render the PDF page as an image
+        bitmap = page.render(scale=2)
+        image = bitmap.to_pil()
+
+        # Convert the image into Base64
+        buffer = BytesIO()
+        image.save(buffer, format="PNG")
+
+        encoded_image = base64.b64encode(
+            buffer.getvalue()
+        ).decode("utf-8")
+
+    finally:
+        pdf.close()
+
+    # Prepare the instructions and image
+    messages = [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": (
+                        "Transcribe all text on this PDF page "
+                        "into Markdown. Preserve headings, "
+                        "paragraphs, numbers and document order. "
+                        "Convert every table into a Markdown table "
+                        "with one row per line and | between cells. "
+                        "Keep table headers, codes and monetary "
+                        "values accurate. Do not summarize, "
+                        "invent information or omit content. "
+                        "Return only the extracted Markdown."
+                    )
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": (
+                            "data:image/png;base64,"
+                            + encoded_image
+                        )
+                    }
+                }
+            ]
+        }
+    ]
+
+    # Allow enough tokens to transcribe a full page
+    return models.chat(messages, max_tokens=3000)
+
 
 
 def clean_pages(pages: list[Page]) -> list[Page]:
@@ -78,4 +137,100 @@ def clean_pages(pages: list[Page]) -> list[Page]:
 
     Starter version: returns the pages unchanged.
     """
-    return pages
+    # Group pages by document
+    documents = defaultdict(list)
+
+    for page in pages:
+        documents[page.source].append(page)
+
+    repeated_lines = {}
+
+    # Identify repeated headers and footers
+    for source, document_pages in documents.items():
+        counts = Counter()
+
+        for page in document_pages:
+            lines = [line.strip()
+                for line in page.text.splitlines()
+                if line.strip()
+            ]
+
+            # Examine the first and last two lines
+            boundary_lines = set(lines[:2] + lines[-2:])
+            counts.update(
+                line for line in boundary_lines
+                if not line.startswith("|")
+            )
+
+        repeated_lines[source] = {
+            line for line, count in counts.items()
+            if len(document_pages) > 1
+            and count == len(document_pages)
+        }
+
+    cleaned_pages = []
+
+    for page in pages:
+        lines = page.text.splitlines()
+        cleaned_lines = []
+
+        nonempty = [
+            i for i, line in enumerate(lines)
+            if line.strip()
+        ]
+
+        boundary_indices = set(
+            nonempty[:2] + nonempty[-2:]
+        )
+
+        i = 0
+
+        while i < len(lines):
+            line = lines[i].strip()
+            # Remove repeated headers and footers
+            if (
+                i in boundary_indices
+                and line in repeated_lines[page.source]
+            ):
+                i += 1
+                continue
+
+            # Remove page numbers
+            if re.fullmatch(
+                r"Page\s+\d+(?:\s+of\s+\d+)?",
+                line,
+                flags=re.IGNORECASE
+            ):
+                i += 1
+                continue
+
+            # Detect consecutive one-letter lines
+            if re.fullmatch(r"[A-Za-z]", line):
+                j = i
+
+                while (
+                    j < len(lines)
+                    and re.fullmatch(
+                        r"[A-Za-z]", lines[j].strip()
+                    )
+                ):
+                    j += 1
+
+                # Remove runs of five or more letters
+                if j - i >= 5:
+                    i = j
+                    continue
+
+            # Preserve actual document content
+            cleaned_lines.append(lines[i])
+            i += 1
+
+        cleaned_pages.append(
+            Page(
+                source=page.source,
+                page=page.page,
+                text="\n".join(cleaned_lines).strip()
+            )
+        )
+
+    return cleaned_pages
