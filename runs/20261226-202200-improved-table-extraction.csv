@@ -1,0 +1,65 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","What is the fine for violation code V-113?","$75, for parking in a bike lane. It rises to $110 if unpaid after 21 days.","Based on the document provided, there is no fine listed for violation code **V-113**.
+
+The list only includes:
+*   **V-101**: $50
+*   **V-102**: $30
+*   **V-103**: $50","True","","parking-permit-regulations.pdf#3","parking-permit-regulations.pdf#2-3; impact-report-curb-cameras.pdf#2; council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#1-2","","","phrase_match=fail","","3.3",""
+"q02","Which streets are in permit zone Z4?","Quarry Road and Scholars Way.","The streets in permit zone Z4 are **Quarry Road and Scholars Way**.","True","","parking-permit-regulations.pdf#2","council-minutes-2026-03-12.pdf#2; parking-permit-regulations.pdf#1; parking-permit-regulations.pdf#2; parking-permit-regulations.pdf#2","","","phrase_match=pass","","0.7",""
+"q03","How much does a senior resident parking permit cost?","$10 a year.","Based on the document provided, the current cost of a senior resident parking permit is **not specified**.
+
+While an ordinance was proposed to raise the standard resident permit from $40 to $50, Councilor Oyelaran specifically asked the Finance Committee to look into ""keeping the senior permit at its current price,"" but the document does not state what that current price is.","True","","parking-permit-regulations.pdf#1","council-minutes-2026-03-12.pdf#3; council-minutes-2026-03-12.pdf#2; impact-report-curb-cameras.pdf#2; parking-permit-regulations.pdf#1","","","phrase_match=fail","","1.3",""
+"q04","How much does a resident parking permit cost per year?","$40. A raise to $50 was proposed at the March 12, 2026 council meeting but was sent to the Finance Committee and not adopted.","Based on the text provided, the cost of a resident parking permit is currently in a state of transition depending on the date:
+
+*   **Current/Existing fee:** The text implies the fee has been **$40** (noting that Councilor Zabriskie stated the fee has not changed since 2019).
+*   **Proposed fee:** An ordinance was introduced to raise the fee to **$50**, effective **July 1, 2026**.
+
+(Note: The document also mentions a request by Councilor Oyelaran to keep the senior permit at its current price, but a specific dollar amount for senior permits is not listed in the text provided.)","True","","parking-permit-regulations.pdf#1","council-minutes-2026-03-12.pdf#3; council-minutes-2026-03-12.pdf#2; impact-report-curb-cameras.pdf#2; parking-permit-regulations.pdf#1","","","phrase_match=pass","","2.3",""
+"q05","How long do I have to fight a parking ticket?","21 days from the date on the ticket.","Based on the document provided, **there is no information regarding how long you have to fight a parking ticket.**
+
+The document only mentions the following regarding parking enforcement:
+*   There is a five-minute grace period before a violation is recorded.
+*   A parking control officer reviews every violation before a ticket is mailed.
+*   Cameras used for ticketing do not record sound or identify faces.
+*   License plate photographs are deleted once a ticket is resolved.","True","","parking-permit-regulations.pdf#3","council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#4; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#3","","","phrase_match=fail","","1.0",""
+"q06","Where can I leave my car when the city declares a snow emergency?","In the Mill Street municipal lot or the Quarry Road garage, at no charge.","Based on the document provided, there is **no information** that answers where you can leave your car during a snow emergency.
+
+The document mentions two different things related to vehicles and snow, but neither provides parking instructions:
+1. **Meeting Minutes:** Mention a snow removal contract and repaving the Mill Street municipal lot.
+2. **Surveillance Technology:** Discusses automated curb enforcement cameras used to monitor no-parking areas (like bus stops).","True","","parking-permit-regulations.pdf#2","council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#3-4; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#3","","","phrase_match=fail","","5.7",""
+"q07","Which councilors voted against the Harbor Avenue bike lane?","Councilor Zabriskie and Councilor Achterberg.","Based on the meeting minutes provided, the councilors who voted against the Harbor Avenue bike lane (by opposing the resolution or the motion to refer it to committee) were:
+
+*   **Councilor Zabriskie** (stated she could not support the resolution)
+*   **Councilor Achterberg** (agreed with Zabriskie and asked to send it to committee)","True","","council-minutes-2026-03-12.pdf#2","council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#6; impact-report-curb-cameras.pdf#3","","","phrase_match=pass","","1.2",""
+"q08","How much is the city paying for snow plowing?","Up to $1,200,000 over 36 months, under a contract with Brightway Hauling LLC.","Based on the document provided, the amount the city is paying for snow plowing is **not mentioned**.
+
+The minutes state that a snow removal contract was recommended for approval, but they do not list the specific dollar amount or the terms of the contract.","True","","council-minutes-2026-03-12.pdf#4","council-minutes-2026-03-12.pdf#3-4; council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#1-2; council-minutes-2026-03-12.pdf#4-5","","","phrase_match=fail","","1.0",""
+"q09","How often does the Director of Parking have to report to the council about the curb cameras?","Once a year, in writing, each January.","The Director of Parking must submit a written report on the cameras to the Council **each January**.","True","","council-minutes-2026-03-12.pdf#4","council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#4; council-minutes-2026-03-12.pdf#4-5; council-minutes-2026-03-12.pdf#4","","","phrase_match=pass","","0.6",""
+"q10","How long can a car stop in a no-parking area before a curb camera records a violation?","5 minutes.","A car can stop in a no-parking area for up to **five minutes** before a violation is recorded.","True","","impact-report-curb-cameras.pdf#2","impact-report-curb-cameras.pdf#2; council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#3","","","phrase_match=fail","","1.3",""
+"q11","How long does the city keep the record of a ticket issued by a curb camera?","7 years. The photograph is deleted sooner, within 30 days after the ticket is resolved.","The City keeps the ticket record (without the photograph) for **7 years**.","True","","impact-report-curb-cameras.pdf#3","council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#3; impact-report-curb-cameras.pdf#3; impact-report-curb-cameras.pdf#3","","","phrase_match=pass","","0.9",""
+"q12","Where is the curb camera that protects a fire hydrant?","42 Mill Street.","Based on the text provided, the specific location of the camera protecting a fire hydrant is **not mentioned**.
+
+The document states that the cameras will be tested at four locations, one of which is a **fire hydrant**, but it does not give a specific address or street name for that location.","True","","impact-report-curb-cameras.pdf#3","impact-report-curb-cameras.pdf#2; council-minutes-2026-03-12.pdf#4; council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#1","","","phrase_match=fail","","1.1",""
+"q13","What fine does a driver get if the curb camera on Mill Street catches them?","$100. The Mill Street camera protects a fire hydrant, and the fine for parking within 10 feet of a hydrant is $100 ($150 if unpaid after 21 days).","Based on the document provided, it is **not mentioned** what fine a driver would get if caught by the camera on Mill Street.
+
+The text provides details on the location (42 Mill Street), the area being protected (fire hydrant), the enforcement start date (April 6, 2026), and how the technology works, but it does not list specific fine amounts.","True","","impact-report-curb-cameras.pdf#3; parking-permit-regulations.pdf#3","impact-report-curb-cameras.pdf#3; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#3-4; impact-report-curb-cameras.pdf#2","","","phrase_match=fail","","1.5",""
+"q14","Can I appeal a ticket from a curb camera, and how long do I have?","Yes. Camera tickets are appealed the same way as any other ticket, within 21 days of the date on the ticket.","Based on the text provided, there is **no information** regarding whether you can appeal a ticket or the specific timeframe in which an appeal must be filed.
+
+The text only mentions that:
+*   A parking control officer reviews every violation before a ticket is mailed.
+*   The registered owner of a vehicle may ask for the photograph of their own vehicle by showing proof of identity.","True","","impact-report-curb-cameras.pdf#4; parking-permit-regulations.pdf#3","council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#3","","","phrase_match=fail","","1.6",""
+"q15","Did the City Council approve the curb cameras, and when do they start issuing tickets?","Yes, on March 12, 2026, with an amendment requiring a yearly report. Enforcement begins April 6, 2026 at two locations and April 20, 2026 at the other two.","Based on the document provided, there is no mention of ""curb cameras"" or a timeline for issuing tickets. 
+
+The document only contains information regarding:
+*   **Opening Ceremonies** (called to order at 7:03 PM).
+*   **A motion by Councilor Raman** to have the Director of Parking report on 2025 resident parking permit distribution (Approved).
+*   **Report from Councilor Oyelaran** regarding snow removal contracts and repaving the Mill Street municipal lot (Approved).
+
+**Answer:** The provided text does not contain information regarding curb cameras.","True","","council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#3","council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#3-4","","","phrase_match=fail","","1.8",""
+"q16","How much does a parking permit for a motorcycle cost?","The documents do not say.","Based on the text provided, there is no mention of the cost of a parking permit for a motorcycle.
+
+The document only mentions the annual fee for a **resident permit**, which is proposed to increase from $40 to $50 starting July 1, 2026.","True","","","impact-report-curb-cameras.pdf#2; parking-permit-regulations.pdf#1; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#3","","","phrase_match=fail","","1.3",""
+"q17","What is the fine for parking in an electric vehicle charging space?","The documents do not say.","Based on the text provided, there is no mention of the specific fine amount for parking in an electric vehicle charging space.
+
+The document mentions that cameras are used to issue tickets for violations listed in **Section 8 of the Residential Parking Permit Regulations**, but it does not include the details or dollar amounts from Section 8.","True","","","parking-permit-regulations.pdf#3; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2","","","phrase_match=fail","","1.2",""
+"q18","Who is the mayor of Larkhaven?","The documents do not say.","Based on the text provided, there is no mention of who the mayor of Larkhaven is.","True","","","impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#4; parking-permit-regulations.pdf#1","","","phrase_match=fail","","0.8",""
