@@ -1,1 +1,13 @@
 "id","question","expected_answer","expected_phrase","sources","notes"
+Q01,How many acupuncture treatment patients were pain free after 24 hours?,10 patients,10,ahss_direct_download.pdf#6,Table numerical retrieval
+Q02,How many antibiotic treatment patients reported symptom improvement?,66 patients,66,ahss_direct_download.pdf#6,Table numerical retrieval
+Q03,What is the core array object in NumPy?,ndarray,ndarray,numpy-user.pdf#1,Technical terminology
+Q04,What NumPy feature eliminates explicit loops from array operations?,Vectorization,vectorization,numpy-user.pdf#2,Conceptual understanding
+Q05,Which NumPy attribute returns the total number of array elements?,ndarray.size,size,numpy-user.pdf#4,Technical attribute retrieval
+Q06,What is the probability of a hypothesis before observing data called?,Prior probability,prior,thinkbayes.pdf#5,Bayesian terminology
+Q07,What is the probability of a hypothesis after observing data called?,Posterior probability,posterior,thinkbayes.pdf#5,Bayesian terminology
+Q08,Which Python list method adds a new element to the end of a list?,append,append,thinkpython2.pdf#4,Programming method retrieval
+Q09,Which bias occurs when people preferentially contribute evidence supporting their existing beliefs?,Confirmation bias,confirmation bias,thinkstats2.pdf#2,Statistical concept retrieval
+Q10,Which three demographic groups were deliberately oversampled in the NSFG study?,"Hispanics, African-Americans and teenagers",teenagers,thinkstats2.pdf#4,Multiple facts retrieval
+Q11,What is the current annual salary of a data analyst at Microsoft Perth?,,,,Unanswerable external information
+Q12,What is the Pinecone API key used by this document assistant?,,,,Unanswerable private information
