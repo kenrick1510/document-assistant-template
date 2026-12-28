@@ -62,7 +62,7 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
         page = pdf[page_number - 1]
 
         # Render the PDF page as an image
-        bitmap = page.render(scale=2)
+        bitmap = page.render(scale=3)
         image = bitmap.to_pil()
 
         # Convert the image into Base64
@@ -84,14 +84,19 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
                 {
                     "type": "text",
                     "text": (
-                        "Transcribe all text on this PDF page "
-                        "into Markdown. Preserve headings, "
-                        "paragraphs, numbers and document order. "
-                        "Convert every table into a Markdown table "
-                        "with one row per line and | between cells. "
-                        "Keep table headers, codes and monetary "
-                        "values accurate. Do not summarize, "
-                        "invent information or omit content. "
+                        "Transcribe all text on this PDF page into Markdown. "
+                        "Preserve headings, paragraphs, numbers and document order. "
+                        "Convert every table into a Markdown table with one row per line "
+                        "and vertical bars between cells. "
+                        "Double-check every numerical value against the original image. "
+                        "For tables containing totals, verify row and column consistency "
+                        "and re-examine the image if inconsistencies are found. "
+                        "Do not calculate replacement values or invent information. "
+                        "Preserve the original values exactly as shown. "
+                        "Do not summarize or omit content. "
+                        "Ensure every table row has the same number of columns as its header. "
+                        "Flatten merged cells and multi-level headers into a single header row. "
+                        "Do not create unnecessary columns or external image URLs. "
                         "Return only the extracted Markdown."
                     )
                 },
