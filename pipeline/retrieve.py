@@ -13,6 +13,7 @@ search by meaning, measure it, then add one improvement and measure again.
 from helpers import config
 from helpers.shapes import Chunk
 from pipeline import store
+from pipeline.embed import embed
 
 
 def search(question: str, k: int) -> list[Chunk]:
@@ -54,9 +55,8 @@ def search_by_meaning(question: str, k: int) -> list[Chunk]:
 
     Starter version: not built yet.
     """
-    raise NotImplementedError('search_by_meaning is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" in settings.toml.')
-
+    vector = embed([question])[0]
+    return store.search_by_meaning(vector, k)
 
 def search_improved(question: str, k: int) -> list[Chunk]:
     """Your one improvement on search by meaning: hybrid search or a reranker.
@@ -79,5 +79,23 @@ def search_improved(question: str, k: int) -> list[Chunk]:
 
     Starter version: not built yet.
     """
-    raise NotImplementedError('search_improved is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" or "meaning" in settings.toml.')
+    candidate_count = 2 * k
+    meaning_hits = search_by_meaning(question, candidate_count)
+    keyword_hits = store.search_by_keyword(question, candidate_count)
+
+    chunks_by_id = {}
+    scores = {}
+
+    for hits in (meaning_hits, keyword_hits):
+        for rank, chunk in enumerate(hits, start=1):
+            chunks_by_id[chunk.id] = chunk
+            scores[chunk.id] = scores.get(chunk.id, 0.0) + 1 / (60 + rank)
+
+    ranked_ids = sorted(scores, key=scores.get, reverse=True)
+    results = []
+    for chunk_id in ranked_ids[:k]:
+        chunk = chunks_by_id[chunk_id]
+        chunk.score = scores[chunk_id]
+        results.append(chunk)
+
+    return results

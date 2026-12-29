@@ -1,0 +1,95 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"Q01","How many acupuncture treatment patients were pain free after 24 hours?","10 patients","Based on the information provided in your text, here are the answers to your questions. 
+
+***Note:** You mentioned a ""contingency table below,"" but the table was not included in your prompt. However, the prompt provides the total number of patients ($n$) for each group. To provide the exact percentages for (a), (b), and (c), the specific number of ""pain-free"" individuals from that table is required. I have structured the answers so you can plug in those numbers.*
+
+### **Calculations (Using the provided totals)**
+
+**(a) What percent of patients in the treatment group were pain free 24 hours after receiving acupuncture?**
+*   **Formula:** $\frac{\text{Number of pain-free patients in treatment group}}{43} \times 100$
+
+**(b) What percent were pain free in the control group?**
+*   **Formula:** $\frac{\text{Number of pain-free patients in control group}}{46} \times 100$
+
+**(c) In which group did a higher percent of patients become pain free 24 hours after receiving acupuncture?**
+*   Compare the result of **(a)** and **(b)**. The group with the higher percentage is the answer.
+
+---
+
+### **Conceptual Questions**
+
+**(d) What is another possible explanation for the observed difference between the percentages...?**
+Even if the acupuncture group had a higher success rate, another possible explanation is **the Placebo Effect**. 
+Patients in the treatment group knew they were receiving ""real"" acupuncture, which can lead to psychological relief or a perceived reduction in pain simply because they expect to feel better. Additionally, natural variation (random chance) could account for the difference if the sample size is small.
+
+**What are the explanatory and response variables in this study?**
+*   **Explanatory Variable:** The type of treatment received (Acupuncture vs. Placebo acupuncture).
+*   **Response Variable:** The pain status 24 hours later (whether the patient was ""pain-free"" or ""not pain-free"").
+
+**1.8 Sinusitis and antibiotics, Part II: How many acupuncture treatment patients were pain free after 24 hours?**
+*   *To answer this, you must look at the specific number provided in your contingency table for the ""Treatment"" row under the ""Pain","True","","ahss_direct_download.pdf#6","ahss_direct_download.pdf#6; ahss_direct_download.pdf#6; ahss_direct_download.pdf#6; ahss_direct_download.pdf#15","1.0","0.75","phrase_match=pass","","8.5",""
+"Q02","How many antibiotic treatment patients reported symptom improvement?","66 patients","Based on the table provided, here are the answers to your questions:
+
+**(a) What percent of patients in the treatment group experienced improvement in symptoms?**
+To find this, divide the number of ""Yes"" responses in the Treatment group by the Total for the Treatment group:
+$(66 \div 85) \times 100 \approx \mathbf{77.6\%}$
+
+**(b) What percent experienced improvement in symptoms in the control group?**
+Divide the number of ""Yes"" responses in the Control group by the Total for the Control group:
+$(65 \div 81) \times 100 \approx \mathbf{80.2\%}$
+
+**(c) In which group did a higher percentage of patients experience improvement in symptoms?**
+Comparing 77.6% (Treatment) to 80.2% (Control), the **Control group** had a higher percentage of patients experiencing improvement.
+
+**(d) Your findings so far might suggest that a real difference in effectiveness of antibiotic and placebo treatments for improving symptoms of sinusitis.**
+Based strictly on these percentages, the data **does not** suggest that the antibiotic is more effective than the placebo; in fact, the placebo group had a slightly higher percentage of self-reported improvement. (In a formal statistical analysis, a test would be used to determine if this small difference is due to chance).
+
+***
+
+**What are the explanatory and response variables in this study?**
+*   **Explanatory Variable:** The type of treatment received (Antibiotic vs. Placebo).
+*   **Response Variable:** Whether or not the patient experienced improvement in symptoms (Yes vs. No).
+
+***
+
+**How many antibiotic treatment patients reported symptom improvement?**
+Looking at the ""Treatment"" row under the ""Self-reported improvement in Symptoms Yes"" column:
+**66 patients**","True","","ahss_direct_download.pdf#6","ahss_direct_download.pdf#6; ahss_direct_download.pdf#6; ahss_direct_download.pdf#15; ahss_direct_download.pdf#6","1.0","0.75","phrase_match=pass","","6.4",""
+"Q03","What is the core array object in NumPy?","ndarray","The core array object in NumPy is called **`ndarray`** (which is also known by the alias **`array`**).","True","","numpy-user.pdf#1","numpy-user.pdf#1; numpy-user.pdf#4-5; numpy-user.pdf#1; numpy-user.pdf#3","1.0","0.5","phrase_match=pass","","4.0",""
+"Q04","What NumPy feature eliminates explicit loops from array operations?","Vectorization","Based on the text provided, the feature that eliminates explicit loops is **Broadcasting**.
+
+The text describes broadcasting as the ""implicit element-by-element behavior of operations,"" which allows operations to be ""speedily executed by pre-compiled C code"" rather than using Python loops.","True","","numpy-user.pdf#2","ScipyLectures-simple.pdf#16; numpy-user.pdf#1; numpy-user.pdf#2; numpy-user.pdf#2","1.0","0.5","phrase_match=fail","","3.6",""
+"Q05","Which NumPy attribute returns the total number of array elements?","ndarray.size","Based on the text provided, the attribute that returns the total number of elements in the array is **`ndarray.size`**.","True","","numpy-user.pdf#4","numpy-user.pdf#3-4; numpy-user.pdf#4; numpy-user.pdf#4-5; numpy-user.pdf#1","1.0","0.75","phrase_match=pass","","3.6",""
+"Q06","What is the probability of a hypothesis before observing data called?","Prior probability","Based on the text provided, the probability of a hypothesis before observing data is called the **prior probability**, or just **prior**.","True","","thinkbayes.pdf#5","thinkbayes.pdf#5; thinkbayes.pdf#5; thinkbayes.pdf#5; thinkbayes.pdf#4","1.0","0.75","phrase_match=pass","","3.5",""
+"Q07","What is the probability of a hypothesis after observing data called?","Posterior probability","Based on the text provided, the probability of a hypothesis after seeing the data is called the **posterior** (or the **posterior probability**).","True","","thinkbayes.pdf#5","thinkbayes.pdf#5; thinkbayes.pdf#5; thinkbayes.pdf#13; thinkbayes.pdf#14","1.0","0.5","phrase_match=pass","","3.0",""
+"Q08","Which Python list method adds a new element to the end of a list?","append","Based on the text provided, the Python list method that adds a new element to the end of a list is **`append`**.","True","","thinkpython2.pdf#4","thinkpython2.pdf#4; thinkpython2.pdf#9-10; thinkpython2.pdf#10; ScipyLectures-simple.pdf#16","1.0","0.25","phrase_match=pass","","3.1",""
+"Q09","Which bias occurs when people preferentially contribute evidence supporting their existing beliefs?","Confirmation bias","Based on the text provided, the bias that occurs when people preferentially contribute evidence supporting their existing beliefs is **confirmation bias**.
+
+The text defines it as follows:
+*   ""**Confirmation bias:** People who believe the claim might be more likely to contribute examples that confirm it. People who doubt the claim are more likely to cite counterexamples.""","True","","thinkstats2.pdf#2","thinkstats2.pdf#2; ahss_direct_download.pdf#28; ahss_direct_download.pdf#28; ahss_direct_download.pdf#28","1.0","0.25","phrase_match=pass","","3.3",""
+"Q10","Which three demographic groups were deliberately oversampled in the NSFG study?","Hispanics, African-Americans and teenagers","Based on the text provided, here are the answers to your questions:
+
+**(a) Was this an experiment or an observational study? Why?**
+**It was an experiment.**
+**Why?** Because the researchers **randomly assigned** participants to specific groups (diet-as-usual, text message intervention, or increased consumption) to observe the effects. In an observational study, researchers merely observe subjects without intervening or assigning treatments.
+
+**(b) What are the explanatory and response variables in this study?**
+*   **Explanatory Variable:** The type of dietary intervention/treatment received (the three different groups: diet-as-usual, text message intervention, and the two-additional-servings intervention).
+*   **Response Variable:** Psychological well-being (specifically, how it is affected by the consumption of fruits and vegetables).
+
+**Which three demographic groups were deliberately oversampled in the NSFG study?**
+The three groups are:
+1.  **Hispanics**
+2.  **African-Americans**
+3.  **Teenagers**","True","","thinkstats2.pdf#4","thinkstats2.pdf#4; ahss_direct_download.pdf#46; thinkstats2.pdf#3-4; ahss_direct_download.pdf#43","1.0","0.5","phrase_match=pass","","3.8",""
+"Q11","What is the current annual salary of a data analyst at Microsoft Perth?","","Based on the text provided, there is **no information** regarding the annual salary of a data analyst at Microsoft Perth.
+
+The text contains several unrelated fragments, including:
+*   A list of statistical software/tasks (SPSS, SQL, Stata, Systat).
+*   Academic questions regarding study design and confounding variables.
+*   An evaluation question about university sampling methods.
+*   A list of variable definitions (Interest rate, term, grade, state, etc.).
+*   A technical excerpt from an R programming textbook.","True","","","R-data.pdf#35; ahss_direct_download.pdf#35; ahss_direct_download.pdf#8; R-data.pdf#27","","","phrase_match=fail","","3.4",""
+"Q12","What is the Pinecone API key used by this document assistant?","","Based on the text provided, there is no mention of a **Pinecone API key**.
+
+The document appears to be a collection of fragmented definitions related to computer science (dictionary values, hashtables, hash functions) and snippets of documentation regarding the **R programming language** (referencing the R API, `list(...)` access, and functions like `length()` and `elt()`). There is no sensitive information or API keys included in this text.","True","","","R-lang.pdf#54; thinkpython2.pdf#24; R-intro.pdf#3; R-lang.pdf#10","","","phrase_match=fail","","2.7",""
