@@ -27,4 +27,23 @@ def retrieval_scores(found: list[Chunk], expected: list[Source]) -> tuple[float 
     Starter version: returns (None, None), which leaves both columns of the
     results table blank.
     """
-    return None, None
+    if not expected:
+        return None, None
+    def matches(chunk: Chunk, source: Source) -> bool:
+        last_page = source.last_page or source.first_page
+        return (
+            chunk.source == source.source
+            and chunk.first_page <= last_page
+            and source.first_page <= chunk.last_page)
+    places_found = sum(
+        any(matches(chunk, source) for chunk in found)
+        for source in expected
+    )
+    relevant_chunks = sum(
+        any(matches(chunk, source) for source in expected)
+        for chunk in found
+    )
+
+    recall = places_found / len(expected)
+    precision = relevant_chunks / len(found) if found else 0.0
+    return recall, precision
