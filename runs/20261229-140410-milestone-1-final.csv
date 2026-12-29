@@ -1,0 +1,143 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"Q01","How many acupuncture treatment patients were pain free after 24 hours?","10 patients","Based on the text provided, here are the answers to your questions. 
+
+***Note:*** *To answer questions (a), (b), and the final question regarding the specific number of pain-free patients, a **contingency table** (the actual numbers/data) was mentioned in your prompt but not actually included. I have provided the logical framework for how to solve them once you look at that table.*
+
+### 1. Explanatory and Response Variables
+*   **Explanatory Variable:** The type of treatment received (Acupuncture vs. Placebo acupuncture).
+*   **Response Variable:** Whether or not the patient was pain-free 24 hours after treatment (the outcome).
+
+---
+
+### 2. Analysis of the Study (Using the contingency table)
+*To complete these, look at your provided contingency table and use these formulas:*
+
+**(a) What percent of patients in the treatment group were pain free?**
+$$\text{Formula: } \left( \frac{\text{Number of pain-free patients in treatment group}}{\text{Total patients in treatment group (43)}} \right) \times 100$$
+
+**(b) What percent were pain free in the control group?**
+$$\text{Formula: } \left( \frac{\text{Number of pain-free patients in control group}}{\text{Total patients in control group (46)}} \right) \times 100$$
+
+**(c) In which group did a higher percent of patients become pain free?**
+Compare the results of (a) and (b). The higher percentage identifies the group.
+
+**(d) What is another possible explanation for the observed difference?**
+Even if the treatment group performed better, another explanation is the **Placebo Effect**. The patients in the treatment group knew they were receiving ""real"" acupuncture, which can lead to a psychological perception of improvement or a reduction in pain, regardless of the physical effectiveness of the needles.
+
+---
+
+### 3. Sinusitis and Antibiotics / Final Question
+**How many acupuncture treatment patients were pain free after 24 hours?**
+To find this, look at your contingency table. Find the row or column labeled **""Treatment Group""** and look for the intersection with the category **""Pain Free.""** That specific number is your answer.","True","","ahss_direct_download.pdf#6","ahss_direct_download.pdf#15; ahss_direct_download.pdf#6; ahss_direct_download.pdf#6; ahss_direct_download.pdf#6","","","phrase_match=pass","","37.5",""
+"Q02","How many antibiotic treatment patients reported symptom improvement?","66 patients","Based on the text provided, here are the answers to your questions. 
+
+Please note that for the section regarding **1.9 Fisher's irises**, the text provided does not include the data (tables or numbers) necessary to calculate the percentages. However, I have answered based on the logic of the questions.
+
+---
+
+### **Regarding the Candy Study (Part c)**
+
+**How many variables were recorded for each subject?**
+Two variables were recorded.
+
+**State the variables and their types:**
+1.  **Socioeconomic status (Class):** Categorical (specifically Ordinal, as ""upper-class"" implies a ranking).
+2.  **Amount of candy taken:** Numerical (specifically Discrete, as you count individual candies).
+
+---
+
+### **1.7 Migraine and Acupuncture**
+
+**(a) Identify the main research question of the study.**
+Does acupuncture have any effect on migraines? (Or: Does acupuncture reduce the frequency or severity of migraines compared to a control?)
+
+**(b) Who are the subjects in this study, and how many are included?**
+The subjects are patients who suffer from migraines. 
+*(Note: The text provided does not state the specific number of subjects; you would need to look at the data table in your textbook to find the total count.)*
+
+---
+
+### **Exercise 1.2 (Antibiotic Study)**
+
+**What are the explanatory and response variables in this study?**
+*   **Explanatory Variable:** The type of treatment received (Antibiotic vs. Placebo).
+*   **Response Variable:** Whether or not the patient experienced improvement in symptoms (Yes/No).
+
+---
+
+### **1.9 Fisher’s irises / Antibiotic Data**
+
+*Note: The prompt for 1.9 mentions ""Fisher's irises"" (which is a famous dataset about flowers), but the questions (a-d) actually refer to the **Antibiotic/Sinusitis study** from Exercise 1.2. Based on the context of the questions:*
+
+**(a), (b), and (c):** To answer these, you must look at the data table provided in your textbook/assignment. You would calculate:
+*   **(a)** (Number of treated patients with improvement $\div$ Total treated patients) $\times$ 100.
+*   **(b)** (Number of control patients with","True","","ahss_direct_download.pdf#6","ahss_direct_download.pdf#15; ahss_direct_download.pdf#15; ahss_direct_download.pdf#15; ahss_direct_download.pdf#6","","","phrase_match=fail","","1.7",""
+"Q03","What is the core array object in NumPy?","ndarray","Based on the text provided, there is **no mention of NumPy or its core array object.**
+
+The text focuses entirely on the **R programming language**, its documentation (R-lang, R-admin, R-ints), its naming origins, the R Foundation, and specific R behaviors like non-standard evaluation and functional assignment.
+
+(Note: If you are asking this as a general programming question outside of the provided text, the core array object in **NumPy** is the `ndarray`.)","True","","numpy-user.pdf#1","R-FAQ.pdf#10; R-FAQ.pdf#13; R-FAQ.pdf#31; R-lang.pdf#15","","","phrase_match=pass","","1.1",""
+"Q04","What NumPy feature eliminates explicit loops from array operations?","Vectorization","Based on the text provided, the NumPy feature that eliminates explicit loops is **element-by-element operations** (also referred to as **vectorization**).
+
+The text explains that while a standard programming approach requires nested `for` loops to multiply arrays element-by-element, NumPy allows you to simply write `c = a * b`. This is performed at ""near-C speeds"" by pre-compiled C code, providing the simplicity of Python without the need for manual loops.","True","","numpy-user.pdf#2","numpy-user.pdf#13; numpy-user.pdf#2; numpy-user.pdf#5; R-FAQ.pdf#49","","","phrase_match=pass","","2.4",""
+"Q05","Which NumPy attribute returns the total number of array elements?","ndarray.size","Based on the text provided, the answer to the question is not explicitly stated.
+
+The text contains notes on R and S programming, graphical procedures in R, various data variable definitions, and NumPy documentation, but it does not include the definition of the NumPy attribute that returns the total number of array elements.
+
+**However, in NumPy, the attribute you are looking for is `.size`.**","True","","numpy-user.pdf#4","R-FAQ.pdf#21; R-intro.pdf#80; ahss_direct_download.pdf#8; numpy-ref.pdf#3-4","","","phrase_match=pass","","1.6",""
+"Q06","What is the probability of a hypothesis before observing data called?","Prior probability","The probability of a hypothesis before observing data is called the **prior probability** (or just the **prior**).","True","","thinkbayes.pdf#5","thinkbayes.pdf#5; thinkbayes.pdf#5-6; ahss_direct_download.pdf#3; thinkbayes.pdf#14","","","phrase_match=pass","","0.8",""
+"Q07","What is the probability of a hypothesis after observing data called?","Posterior probability","Based on the text provided, the probability of the hypothesis after we see the data is called the **posterior** (or **posterior probability**).","True","","thinkbayes.pdf#5","thinkbayes.pdf#5; thinkbayes.pdf#5-6; thinkbayes.pdf#14; thinkbayes.pdf#17-18","","","phrase_match=pass","","0.9",""
+"Q08","Which Python list method adds a new element to the end of a list?","append","Based on the text provided, the Python list method that adds a new element to the end of a list is **`append`**.","True","","thinkpython2.pdf#4","thinkpython2.pdf#4; R-intro.pdf#62; R-intro.pdf#71; R-intro.pdf#80","","","phrase_match=pass","","0.8",""
+"Q09","Which bias occurs when people preferentially contribute evidence supporting their existing beliefs?","Confirmation bias","Based on the text provided, the bias that occurs when people preferentially contribute evidence supporting their existing beliefs is **confirmation bias**.","True","","thinkstats2.pdf#2","ahss_direct_download.pdf#38; thinkstats2.pdf#2; R-intro.pdf#21; R-lang.pdf#28","","","phrase_match=pass","","0.6",""
+"Q10","Which three demographic groups were deliberately oversampled in the NSFG study?","Hispanics, African-Americans and teenagers","Based on the text provided, here are the answers to your questions:
+
+### **Question 1 (The medical study regarding pills/placebos)**
+
+**(a) Was this an experiment or an observational study? Why?**
+This was an **experiment**.
+**Why:** The text indicates that treatments were assigned to groups (specifically mentioning a ""placebo group""). In an experiment, the researcher deliberately applies a treatment (in this case, different pills) to the subjects to observe the response. In an observational study, the researcher would simply observe subjects without intervening. The mention of the nurses knowing who received which treatment and the researchers being ""blinded"" (not knowing) is a hallmark of a controlled clinical experiment.
+
+**(b) What are the explanatory and response variables in this study?**
+*   **Explanatory Variable:** The type of treatment received (the different pills/treatments, including the placebo).
+*   **Response Variables:** The duration of the cold and the severity of the cold symptoms.
+
+***
+
+### **Question 2 (The fruit and vegetable study)**
+*Note: You provided the description of the study, but the text does not list the specific demographic groups that were oversampled. However, based on the context of the study description provided:*
+
+The study describes three **intervention groups** (Diet-as-usual, Text message reminders, and Additional daily servings), but it **does not mention** which demographic groups were oversampled in the NSFG study. To answer this, the specific paragraph describing the ""NSFG study"" demographics would be required.
+
+***
+
+### **Notes on the technical snippets provided**
+The text you provided also contains fragments of programming documentation (likely from an R programming textbook). 
+*   The first section discusses **efficiency in programming** (using lists and `lapply` instead of `assign`).
+*   The second section discusses **vector arithmetic in R** (element-by-element operations, reciprocals, and vector construction).","True","","thinkstats2.pdf#4","ahss_direct_download.pdf#43; ahss_direct_download.pdf#46; R-FAQ.pdf#38; R-intro.pdf#13","","","phrase_match=fail","","3.1",""
+"Q11","What is the current annual salary of a data analyst at Microsoft Perth?","","Based on the text provided, there is no information regarding the current annual salary of a data analyst at Microsoft Perth. The provided text consists of excerpts from a textbook discussing R programming, sampling methods, and statistical relationships.","True","","","R-FAQ.pdf#18; R-data.pdf#27; ahss_direct_download.pdf#33; ahss_direct_download.pdf#35","","","phrase_match=fail","","0.8",""
+"Q12","What is the Pinecone API key used by this document assistant?","","It appears that the text you provided is a collection of several different, unrelated snippets pasted together. This looks like it might be a copy-paste error or a compilation of notes from a statistics textbook, an R programming manual, and some technical documentation.
+
+Because these are disjointed pieces of text, here is the breakdown of what they mean in their respective contexts:
+
+### 1. The Statistical Problem (Section 1.36)
+The first paragraph describes a **controlled experiment**. 
+*   **The Context:** Researchers are testing if stress causes muscle cramps. 
+*   **The Method:** They are using **Random Assignment**. Half the group gets the ""treatment"" (the scary elevator ride) and the other half is the ""control group"" (no stress).
+*   **Likely Answers to the questions asked in your text:**
+    *   **(a) What type of study is this?** It is an **Experimental Study** (specifically a Randomized Controlled Trial).
+    *   **(b) Can this study be used to conclude a causal relationship?** **Yes.** Because the subjects were *randomly assigned* to the groups, the researchers have controlled for confounding variables, allowing them to establish causation.
+
+### 2. R Software Documentation (R-intro, R-exts, R-data)
+The bulleted list defines different types of documentation for the **R programming language**:
+*   **R-intro:** Basics for beginners (data types, graphics).
+*   **R-exts:** For advanced developers (how to build R packages).
+*   **R-data:** How to get data into and out of the software.
+
+### 3. R Programming Logic (The ""expression"" and ""call"" section)
+This section explains a technical behavior in the R programming language regarding how functions handle arguments.
+*   **The Context:** When you pass a math formula (like `x^2`) into a function, R usually tries to calculate the answer immediately. 
+*   **The Problem:** Sometimes, you don't want the answer; you want the *formula itself*. 
+*   **The Solution:** The text explains that you must use the `expression()` function to ""quote"" the math so that R treats it as a symbolic formula rather than a math problem to be solved right away.
+
+### 4. Syntactic Names
+The final part begins","True","","","ahss_direct_download.pdf#45; R-FAQ.pdf#10; R-FAQ.pdf#31; R-FAQ.pdf#35","","","phrase_match=fail","","5.1",""
