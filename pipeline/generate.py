@@ -30,8 +30,15 @@ Return a JSON object with three fields:
 - "sources": a list of the exact passage IDs that support the answer.
 - "covered": true if the passages contain enough information to answer, otherwise false.
 
-If the passages do not contain the answer, return:
-{"answer": "The supplied documents do not cover this question.", "sources": [], "covered": false}
+If the passages do not contain enough information to answer the question,
+set "covered" to false and "sources" to [].
+
+In "answer", briefly explain what information is missing. If the user asks
+for career or learning guidance and a passage covers a related technical
+topic, suggest one specific follow-up question the user could ask about
+that topic. Base the suggestion on a passage you received.
+
+If the user asks for a specific fact that is missing, give a short decline.
 
 For a covered answer, cite at least one supplied passage ID. Return only JSON"""
 
