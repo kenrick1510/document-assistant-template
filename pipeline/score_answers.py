@@ -31,9 +31,14 @@ def code_checks(question: Question, answer: Answer, chunks: list[Chunk]) -> dict
     exactly as written in your questions file (capital letters don't matter).
     An answer that says "five minutes" fails a phrase of "5 minutes".
     """
+    retrieved_locations = {chunk.where() for chunk in chunks}
+
     return {
         "phrase_match": bool(question.expected_phrase)
         and question.expected_phrase.lower() in answer.text.lower(),
+        "citations_retrieved": all(
+            source.where() in retrieved_locations for source in answer.sources
+        ),
     }
 
 
