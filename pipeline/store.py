@@ -28,20 +28,20 @@ def all_chunks() -> list[Chunk]:
     return pinecone_calls.all_chunks()
 
 
-def search_by_meaning(vector: list[float], k: int) -> list[Chunk]:
+def search_by_meaning(vector: list[float], k: int, source: str | None = None) -> list[Chunk]:
     """The k chunks whose vectors are closest to `vector`, best first.
 
     `vector` is the embedding of the question. Each chunk's score is its
     cosine similarity to that vector: higher means closer in meaning.
     """
-    return pinecone_calls.search_by_meaning(vector, k)
+    return pinecone_calls.search_by_meaning(vector, k, source)
 
 
-def search_by_keyword(text: str, k: int) -> list[Chunk]:
+def search_by_keyword(text: str, k: int, source: str | None = None) -> list[Chunk]:
     """The k chunks that best match the words in `text`, best first.
 
     Rare words count for more than common ones. These scores are on a
     different scale from search_by_meaning, so the two can't be compared
     or added. Compare the order of the results instead.
     """
-    return pinecone_calls.search_by_keyword(text, k)
+    return pinecone_calls.search_by_keyword(text, k, source)

@@ -14,10 +14,10 @@ from pipeline.generate import generate_answer
 from pipeline.retrieve import search
 
 
-def answer_question(question: str) -> tuple[Answer, list[Chunk]]:
+def answer_question(question: str,source: str | None = None) -> tuple[Answer, list[Chunk]]:
     """Answer one question. Returns the answer and the chunks it was given."""
     # 5. Retrieve: find the chunks most likely to hold the answer.
-    chunks = search(question, config.settings.top_k)
+    chunks = search(question, config.settings.top_k,source)
     # 6. Generate: have the model write an answer from those chunks.
     answer = generate_answer(question, chunks)
     return answer, chunks

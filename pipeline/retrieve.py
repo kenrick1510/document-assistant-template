@@ -16,21 +16,21 @@ from pipeline import store
 from pipeline.embed import embed
 
 
-def search(question: str, k: int) -> list[Chunk]:
+def search(question: str, k: int, source: str | None = None) -> list[Chunk]:
     """Return the k chunks most likely to answer the question, best first."""
     mode = config.settings.search_mode
     match mode:
         case "shared_words":
-            return search_by_shared_words(question, k)
+            return search_by_shared_words(question, k, source)
         case "meaning":
-            return search_by_meaning(question, k)
+            return search_by_meaning(question, k, source)
         case "improved":
-            return search_improved(question, k)
+            return search_improved(question, k, source)
         case _:
-            raise ValueError(f'search_mode in settings.toml is "{mode}". It should be "shared_words", "meaning" or "improved".')
+            raise ValueError(f"Unknown search_mode in settings.toml: {mode!r}")
 
 
-def search_by_shared_words(question: str, k: int) -> list[Chunk]:
+def search_by_shared_words(question: str, k: int, source: str | None = None) -> list[Chunk]:
     """The starter search: rank chunks by how many of the question's words they contain.
 
     It reads every chunk and counts. A chunk that says the same thing in
@@ -38,15 +38,21 @@ def search_by_shared_words(question: str, k: int) -> list[Chunk]:
     """
     question_words = set(question.lower().split())
     scored = []
+
     for chunk in store.all_chunks():
+        if source is not None and chunk.source != source:
+            continue
+
         chunk_words = set(chunk.text.lower().split())
         chunk.score = len(question_words & chunk_words)
         scored.append(chunk)
+
     scored.sort(key=lambda chunk: chunk.score, reverse=True)
     return scored[:k]
 
 
-def search_by_meaning(question: str, k: int) -> list[Chunk]:
+
+def search_by_meaning(question: str, k: int, source: str | None = None) -> list[Chunk]:
     """Search with embeddings: find the chunks whose meaning is closest to the question's.
 
     Two steps: turn the question into a vector, then ask the store for the
@@ -56,9 +62,9 @@ def search_by_meaning(question: str, k: int) -> list[Chunk]:
     Starter version: not built yet.
     """
     vector = embed([question])[0]
-    return store.search_by_meaning(vector, k)
+    return store.search_by_meaning(vector, k,source)
 
-def search_improved(question: str, k: int) -> list[Chunk]:
+def search_improved(question: str, k: int, source: str | None = None) -> list[Chunk]:
     """Your one improvement on search by meaning: hybrid search or a reranker.
 
     Hybrid search runs a search by meaning and a search by keyword, and
@@ -80,8 +86,8 @@ def search_improved(question: str, k: int) -> list[Chunk]:
     Starter version: not built yet.
     """
     candidate_count = 2 * k
-    meaning_hits = search_by_meaning(question, candidate_count)
-    keyword_hits = store.search_by_keyword(question, candidate_count)
+    meaning_hits = search_by_meaning(question, candidate_count, source)
+    keyword_hits = store.search_by_keyword(question, candidate_count, source)
 
     chunks_by_id = {}
     scores = {}
